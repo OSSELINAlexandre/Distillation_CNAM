@@ -56,6 +56,11 @@ class StudentDistilledResNet(pl.LightningModule):
 #sachant que les deux architectures sont similaires.
 #Il s'agit de faire passer par les couches les unes après les autres en reprenant le constructeur du ResNet18 disponible
 #Pour afficher une sortie en dimension équivalentes à celle de l'enseignant.
+
+
+    ###Test git hub pour voir comment ça fonctionne !!
+
+
     def _forward_features(self, x):
         x = self.model.conv1(x)
         x = self.model.bn1(x)
@@ -67,6 +72,8 @@ class StudentDistilledResNet(pl.LightningModule):
         x = self.model.layer4(x)
         x = self.model.avgpool(x)
         x = torch.flatten(x, 1)
+
+
         return x
 
     def _calculate_loss(self, batch, mode='train'):
@@ -98,6 +105,7 @@ class StudentDistilledResNet(pl.LightningModule):
         self.log(mode + '_acc', acc, prog_bar=True, on_epoch=True, on_step=False)
         self.log(mode + '_kd_loss', soft_targets_loss, on_epoch=True, on_step=False)
         self.log(mode + '_ce_loss', student_loss, on_epoch=True, on_step=False)
+        self.log(mode + '_tit_loss', student_loss, on_epoch=True, on_step=True)
 
         return finalLoss
 
